@@ -9,14 +9,15 @@ n=100
 o=1.5
 Grid_V=np.zeros((n, n))
 
+#Laplacien est notre opérateur matriciel qui permettra d'un seul calcul de passer d'une matrice de potentiel à celle de l'état d'après !
 taille_grille = n * n
 diagonale = np.full(taille_grille, 4.0)
 indices = np.arange(n)
-diagonale[indices * n] = 3.0
-diagonale[(indices + 1) * n - 1] = 3.0
-diagonale_horizontale = np.full(taille_grille - 1, -1.0)
-diagonale_horizontale[indices[1:] * n - 1] = 0.0
-diagonale_verticale = np.full(taille_grille - n, -1.0)
+diagonale[indices * n] = 3.0 #quand nous sommes au bord gauche
+diagonale[(indices + 1) * n - 1] = 3.0 #quand nous sommes au bord droit
+diagonale_horizontale = np.full(taille_grille - 1, -1.0) #voisin de coté
+diagonale_horizontale[indices[1:] * n - 1] = 0.0 # si jamais nous sommes au bord 
+diagonale_verticale = np.full(taille_grille - n, -1.0) #voisin du bas et du haut
 Laplacien = diags(
     [
         diagonale,
@@ -28,7 +29,7 @@ Laplacien = diags(
     [0, -1, 1, -n, n],
     format="csr",
 )
-
+# le format csr ne stocke que les valeurs/emplacements non nulles de la matrice pour optimiser le stockage
 
 def Voisins(i, j):
     voisins=[]
