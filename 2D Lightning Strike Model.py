@@ -46,11 +46,11 @@ def Voisins(i, j):
 
 def Calcul_Potentiel(eclair, potentiel_initial=None):
     if potentiel_initial is None:
-        potentiel = np.tile(np.linspace(0, 1, n)[:, None], (1, n))
+        potentiel = np.tile(np.linspace(0, 1, n)[:, None], (1, n)) #cas initial sans éclair on résoud laplace, le [:,None] met en colonne la ligne regulièrement espacée et avec tile on "colle" ses colonnes
     else:
         potentiel = potentiel_initial.copy()
-    potentiel[0, :] = 0
-    potentiel[-1, :] = 1
+    potentiel[0, :] = 0 # Nuage à potentiel nul
+    potentiel[-1, :] = 1  # Sol à potentiel -1
 
     fixe = np.zeros((n, n), dtype=bool)
     fixe[0, :] = True
@@ -60,7 +60,7 @@ def Calcul_Potentiel(eclair, potentiel_initial=None):
             fixe[i, j] = True
             potentiel[i, j] = 0
 
-    libres = ~fixe
+    libres = ~fixe 
     valeurs_fixes = np.where(fixe, potentiel, 0)
     second_membre = np.zeros((n, n))
     second_membre[1:, :] += valeurs_fixes[:-1, :]
