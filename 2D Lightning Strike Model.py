@@ -29,9 +29,9 @@ Laplacien = diags(
     [0, -1, 1, -n, n],
     format="csr",
 )
-# le format csr ne stocke que les valeurs/emplacements non nulles de la matrice pour optimiser le stockage
+# le format csr ne stocke que les valeurs/emplacements non nuls de la matrice pour optimiser le stockage
 
-def Voisins(i, j):
+def Voisins(i, j): #fonction élémentaire qui recuperère les voisins de (i,j)
     voisins=[]
     if i>0:
         voisins.append((i-1, j))
